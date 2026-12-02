@@ -59,7 +59,7 @@ and the objects `userGcSPU` provides location information. The table below lists
    <td style="text-align:left;"> data.frame </td>
    <td style="text-align:left;"> Growth curve locations with columns 'admin_abbrev', 'eco_id', and one or more columns in 'userGcMeta' </td>
    <td style="text-align:left;">
-<a href="NA"> NA </a>
+<a href="NA">  </a>
 </td>
   </tr>
   <tr>
@@ -67,7 +67,7 @@ and the objects `userGcSPU` provides location information. The table below lists
    <td style="text-align:left;"> data.frame </td>
    <td style="text-align:left;"> Growth curve metadata table with key 'curveID' and other curve identifiers </td>
    <td style="text-align:left;">
-<a href="NA"> NA </a>
+<a href="NA">  </a>
 </td>
   </tr>
   <tr>
@@ -75,7 +75,7 @@ and the objects `userGcSPU` provides location information. The table below lists
    <td style="text-align:left;"> data.frame </td>
    <td style="text-align:left;"> Growth curve volume table with columns 'curveID', 'Age', and 'MerchVolume' </td>
    <td style="text-align:left;">
-<a href="NA"> NA </a>
+<a href="NA">  </a>
 </td>
   </tr>
   <tr>
@@ -91,7 +91,7 @@ and the objects `userGcSPU` provides location information. The table below lists
    <td style="text-align:left;"> character </td>
    <td style="text-align:left;"> URL for cbmAdmin </td>
    <td style="text-align:left;">
-<a href="NA"> NA </a>
+<a href="NA">  </a>
 </td>
   </tr>
   <tr>
@@ -107,7 +107,7 @@ and the objects `userGcSPU` provides location information. The table below lists
    <td style="text-align:left;"> character </td>
    <td style="text-align:left;"> URL for table 3 </td>
    <td style="text-align:left;">
-<a href="NA"> NA </a>
+<a href="NA">  </a>
 </td>
   </tr>
   <tr>
@@ -123,7 +123,7 @@ and the objects `userGcSPU` provides location information. The table below lists
    <td style="text-align:left;"> character </td>
    <td style="text-align:left;"> URL for table 4 </td>
    <td style="text-align:left;">
-<a href="NA"> NA </a>
+<a href="NA">  </a>
 </td>
   </tr>
   <tr>
@@ -139,7 +139,7 @@ and the objects `userGcSPU` provides location information. The table below lists
    <td style="text-align:left;"> character </td>
    <td style="text-align:left;"> URL for table 5 </td>
    <td style="text-align:left;">
-<a href="NA"> NA </a>
+<a href="NA">  </a>
 </td>
   </tr>
   <tr>
@@ -155,7 +155,7 @@ and the objects `userGcSPU` provides location information. The table below lists
    <td style="text-align:left;"> character </td>
    <td style="text-align:left;"> URL for table 6 </td>
    <td style="text-align:left;">
-<a href="NA"> NA </a>
+<a href="NA">  </a>
 </td>
   </tr>
   <tr>
@@ -171,7 +171,7 @@ and the objects `userGcSPU` provides location information. The table below lists
    <td style="text-align:left;"> character </td>
    <td style="text-align:left;"> URL for table 7 </td>
    <td style="text-align:left;">
-<a href="NA"> NA </a>
+<a href="NA">  </a>
 </td>
   </tr>
 </tbody>
@@ -208,7 +208,7 @@ and the objects `userGcSPU` provides location information. The table below lists
   <tr>
    <td style="text-align:left;"> .plotPath </td>
    <td style="text-align:left;"> character </td>
-   <td style="text-align:left;"> NA </td>
+   <td style="text-align:left;">  </td>
    <td style="text-align:left;">  </td>
    <td style="text-align:left;"> Path to directory for output figures </td>
   </tr>
