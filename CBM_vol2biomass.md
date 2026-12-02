@@ -373,8 +373,9 @@ The module automatically plots both the direct translation (no smoothing `totMer
 </tbody>
 </table>
 
-## Links to other modules  
+## Links to other modules
+
 - [CBM_defaults](https://github.com/PredictiveEcology/CBM_defaults)
 - [CBM_dataPrep](https://github.com/PredictiveEcology/CBM_dataPrep)
-- [CBM_dataPrep_SK](https://github.com/PredictiveEcology/CBM_dataPrep_SK.git)
+- [CBM_dataPrep_SK](https://github.com/PredictiveEcology/CBM_dataPrep_SK)
 - [CBM_core](https://github.com/PredictiveEcology/CBM_core)

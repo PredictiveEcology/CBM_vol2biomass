@@ -209,8 +209,9 @@ data.table::as.data.table(df_outputs)[, .(
   kableExtra::kable_styling(latex_options = "scale_down", full_width = TRUE)
 ```
 
-## Links to other modules  
+## Links to other modules
+
 - [CBM_defaults](https://github.com/PredictiveEcology/CBM_defaults)
 - [CBM_dataPrep](https://github.com/PredictiveEcology/CBM_dataPrep)
-- [CBM_dataPrep_SK](https://github.com/PredictiveEcology/CBM_dataPrep_SK.git)
+- [CBM_dataPrep_SK](https://github.com/PredictiveEcology/CBM_dataPrep_SK)
 - [CBM_core](https://github.com/PredictiveEcology/CBM_core)
