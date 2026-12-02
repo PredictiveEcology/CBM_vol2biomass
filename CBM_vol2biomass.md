@@ -1,9 +1,6 @@
 ---
 title: "CBM_vol2biomass"
 subtitle: "v.1.0.0.9000"
-author:
-  - Celine Boisvenue
-  - Camille Giuliano
 date: "Last updated: 2026-12-02"
 output:
   html_document:
@@ -19,6 +16,12 @@ editor_options:
 :::{.rmdimportant}
 This documentation is a work in progress. Potential discrepancies and omissions may exist for the time being. If you find any, please contact us [here](https://github.com/PredictiveEcology/CBM_vol2biomass/issues).
 :::
+
+### Authors
+
+- Céline Boisvenue <celine.boisvenue@nrcan-rncan.gc.ca> [aut, cre]
+- Camille Giuliano <camsgiu@gmail.com> [ctb]
+- Susan Murray <murray.e.susan@gmail.com> [ctb]
 
 ## Overview
 

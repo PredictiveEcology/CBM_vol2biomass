@@ -1,9 +1,6 @@
 ---
 title: "CBM_vol2biomass"
 subtitle: "v.`r SpaDES.core::moduleMetadata(module = 'CBM_vol2biomass', path = '..')$version`"
-author:
-  - Celine Boisvenue
-  - Camille Giuliano
 date: "Last updated: `r Sys.Date()`"
 output:
   html_document:
@@ -13,13 +10,22 @@ editor_options:
   markdown: 
     wrap: sentence
 ---
-```{r setup-CBM_vol2biomass, include = FALSE}
+```{r setup, include = FALSE}
+moduleName <- "CBM_vol2biomass"
 ```
 # CBM_vol2biomass
 
 :::{.rmdimportant}
 This documentation is a work in progress. Potential discrepancies and omissions may exist for the time being. If you find any, please contact us [here](https://github.com/PredictiveEcology/CBM_vol2biomass/issues).
 :::
+
+### Authors
+
+```{r authors, results = 'asis', echo = FALSE}
+paste("-", as.character(SpaDES.core::moduleMetadata(module = moduleName, path = "..")$authors)) |>
+  paste(collapse = "\n") |> 
+  cat()
+```
 
 ## Overview
 
