@@ -198,13 +198,16 @@ The module automatically plots both the direct translation (no smoothing `totMer
 
 ## Outputs
 
-| Name              | Class      | Description |
-|-------------------|------------|-------------|
-| cumPoolsClean     | Data table | Tonnes of carbon/ha both cumulative and increments, for each growth curve id, by age and ecozone |
-| growth_increments | Data table | growth increment matrix |
-| gcMetaMeta     | Data table | Growth curve metadata |
-| volCurves         | Plot |  Plots of all growth curves provided by the user |
-
+```{r outputs, echo = FALSE, eval = TRUE, message = FALSE, warning = FALSE}
+df_outputs <- SpaDES.core::moduleOutputs(moduleName, "..")
+data.table::as.data.table(df_outputs)[, .(
+  Name        = objectName,
+  Class       = sapply(strsplit(objectClass, "\\|"), knitr::combine_words, and = " or "),
+  Description = desc
+)] |>
+  knitr::kable(caption = "List of module output objects and their description.") |>
+  kableExtra::kable_styling(latex_options = "scale_down", full_width = TRUE)
+```
 
 ## Links to other modules  
 - [CBM_defaults](https://github.com/PredictiveEcology/CBM_defaults)

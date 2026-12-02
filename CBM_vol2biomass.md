@@ -345,13 +345,33 @@ The module automatically plots both the direct translation (no smoothing `totMer
 
 ## Outputs
 
-| Name              | Class      | Description |
-|-------------------|------------|-------------|
-| cumPoolsClean     | Data table | Tonnes of carbon/ha both cumulative and increments, for each growth curve id, by age and ecozone |
-| growth_increments | Data table | growth increment matrix |
-| gcMetaMeta     | Data table | Growth curve metadata |
-| volCurves         | Plot |  Plots of all growth curves provided by the user |
-
+<table class="table" style="color: black; margin-left: auto; margin-right: auto;">
+<caption>List of module output objects and their description.</caption>
+ <thead>
+  <tr>
+   <th style="text-align:left;"> Name </th>
+   <th style="text-align:left;"> Class </th>
+   <th style="text-align:left;"> Description </th>
+  </tr>
+ </thead>
+<tbody>
+  <tr>
+   <td style="text-align:left;"> gcMeta </td>
+   <td style="text-align:left;"> data.table </td>
+   <td style="text-align:left;"> Growth curve metadata </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> gcIncrements </td>
+   <td style="text-align:left;"> data.table </td>
+   <td style="text-align:left;"> Growth curve carbon increments in MgC/ha/year </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> cPoolsClean </td>
+   <td style="text-align:left;"> data.table </td>
+   <td style="text-align:left;"> Tonnes of carbon/ha both cumulative and increments, for each growth curve id (in this data.table id and gcID are the same), by age and ecozone </td>
+  </tr>
+</tbody>
+</table>
 
 ## Links to other modules  
 - [CBM_defaults](https://github.com/PredictiveEcology/CBM_defaults)
