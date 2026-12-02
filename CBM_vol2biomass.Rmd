@@ -1,5 +1,6 @@
 ---
 title: "CBM_vol2biomass"
+subtitle: "v.`r SpaDES.core::moduleMetadata(module = 'CBM_vol2biomass', path = '..')$version`"
 author:
   - Celine Boisvenue
   - Camille Giuliano
