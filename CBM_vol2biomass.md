@@ -177,6 +177,51 @@ and the objects `userGcSPU` provides location information. The table below lists
 </tbody>
 </table>
 
+### Parameters
+
+<table class="table" style="color: black; margin-left: auto; margin-right: auto;">
+<caption>List of module parameters and their description.</caption>
+ <thead>
+  <tr>
+   <th style="text-align:left;"> Name </th>
+   <th style="text-align:left;"> Class </th>
+   <th style="text-align:left;"> Default </th>
+   <th style="text-align:left;"> Range </th>
+   <th style="text-align:left;"> Description </th>
+  </tr>
+ </thead>
+<tbody>
+  <tr>
+   <td style="text-align:left;"> smooth </td>
+   <td style="text-align:left;"> logical </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:left;"> Smooth curves with the Chapman Richards equation </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> .plots </td>
+   <td style="text-align:left;"> character </td>
+   <td style="text-align:left;"> png </td>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:left;"> Used by the Plots function to set plot types </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> .plotPath </td>
+   <td style="text-align:left;"> character </td>
+   <td style="text-align:left;"> NA </td>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:left;"> Path to directory for output figures </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> .useCache </td>
+   <td style="text-align:left;"> logical </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:left;"> Cache module events </td>
+  </tr>
+</tbody>
+</table>
+
 ## Module functioning
 
 This module begins by reading-in the provided growth curves, matches the correct @boudewyn2007 parameters (`table3` through `table7`) to the location for each curve, makes sure the appropriate metadata is available to apply the parameters to the growth curve and processes each curve. It outputs some visuals for the growth curves, the translations of these curves, and the final curves that have gone through a smoothing process if needed. Plots of the cumulative curve for each pool (`totMerch`, `fol`, `other`) raw translation and smoothed curves are saved in the outputs folder of the SpaDES project. It main output is `growth_increments`, a matrix of yearly carbon increments that is passed along to the [CBM_core](https://github.com/PredictiveEcology/CBM_core.git) module.
