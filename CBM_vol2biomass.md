@@ -3,7 +3,7 @@ title: "CBM_vol2biomass"
 author:
   - Celine Boisvenue
   - Camille Giuliano
-date: "March 27, 2025"
+date: "Last updated: 2026-12-02"
 output:
   html_document:
     keep_md: yes
