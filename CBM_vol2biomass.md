@@ -1,7 +1,7 @@
 ---
 title: "CBM_vol2biomass"
 subtitle: "v.1.0.0.9000"
-date: "Last updated: 2026-12-02"
+date: "Last updated: 2026-12-03"
 output:
   html_document:
     keep_md: yes
@@ -43,7 +43,7 @@ The module uses the subset of @boudewyn2007 empirical models that calculate  vol
 The pieces of information needed to apply the @boudewyn2007 conversion models are growth curves, the leading species for that growth curve, and where on the landscape (which pixel) each growth curve applies to. The user provides the stand-level $m^3/ha$ via `userGCM3`. In this module, `gcMeta` links the growth curve to the leading species,
 and the objects `userGcSPU` provides location information. The table below lists the inputs to this module. Inputs `table3` through `table7` are the @boudewyn2007 parameters which are hosted on the National Forest Information System website. We provide the `cbmAdmin` object to help user with the equivalence between provincial and territorial boudaries, Canadian ecozones (as defined in the shapefile use in our model [here](http://sis.agr.gc.ca/cansis/nsdb/ecostrat/zone/ecozone_shp.zip)), and [`spatialUnit`](https://predictiveecology.github.io/spadesCBM/lexicon.html#ecozone-vs-spatial-unit)
 
-<table class="table" style="color: black; margin-left: auto; margin-right: auto;">
+<table class="table" style="margin-left: auto; margin-right: auto;">
 <caption>List of module input objects and their description.</caption>
  <thead>
   <tr>
@@ -179,7 +179,7 @@ and the objects `userGcSPU` provides location information. The table below lists
 
 ### Parameters
 
-<table class="table" style="color: black; margin-left: auto; margin-right: auto;">
+<table class="table" style="margin-left: auto; margin-right: auto;">
 <caption>List of module parameters and their description.</caption>
  <thead>
   <tr>
@@ -345,7 +345,7 @@ The module automatically plots both the direct translation (no smoothing `totMer
 
 ## Outputs
 
-<table class="table" style="color: black; margin-left: auto; margin-right: auto;">
+<table class="table" style="margin-left: auto; margin-right: auto;">
 <caption>List of module output objects and their description.</caption>
  <thead>
   <tr>
