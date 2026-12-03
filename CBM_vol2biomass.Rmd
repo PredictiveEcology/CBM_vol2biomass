@@ -1,9 +1,7 @@
 ---
 title: "CBM_vol2biomass"
-author:
-  - Celine Boisvenue
-  - Camille Giuliano
-date: "March 27, 2025"
+subtitle: "v.`r SpaDES.core::moduleMetadata(module = 'CBM_vol2biomass', path = '..')$version`"
+date: "Last updated: `r Sys.Date()`"
 output:
   html_document:
     keep_md: yes
@@ -12,13 +10,23 @@ editor_options:
   markdown: 
     wrap: sentence
 ---
-```{r setup-CBM_vol2biomass, include = FALSE}
+```{r setup, include = FALSE}
+moduleName <- "CBM_vol2biomass"
+options(knitr.kable.NA = '')
 ```
 # CBM_vol2biomass
 
 :::{.rmdimportant}
-This documentation is work in progress. Potential discrepancies and omissions may exist for the time being. If you find any, please contact us [here]("https://github.com/PredictiveEcology/CBM_vol2biomass/issues").
+This documentation is a work in progress. Potential discrepancies and omissions may exist for the time being. If you find any, please contact us [here](https://github.com/PredictiveEcology/CBM_vol2biomass/issues).
 :::
+
+### Authors
+
+```{r authors, results = 'asis', echo = FALSE}
+paste("-", as.character(SpaDES.core::moduleMetadata(module = moduleName, path = "..")$authors)) |>
+  paste(collapse = "\n") |> 
+  cat()
+```
 
 ## Overview
 
@@ -40,17 +48,33 @@ The module uses the subset of @boudewyn2007 empirical models that calculate  vol
 The pieces of information needed to apply the @boudewyn2007 conversion models are growth curves, the leading species for that growth curve, and where on the landscape (which pixel) each growth curve applies to. The user provides the stand-level $m^3/ha$ via `userGCM3`. In this module, `gcMeta` links the growth curve to the leading species,
 and the objects `userGcSPU` provides location information. The table below lists the inputs to this module. Inputs `table3` through `table7` are the @boudewyn2007 parameters which are hosted on the National Forest Information System website. We provide the `cbmAdmin` object to help user with the equivalence between provincial and territorial boudaries, Canadian ecozones (as defined in the shapefile use in our model [here](http://sis.agr.gc.ca/cansis/nsdb/ecostrat/zone/ecozone_shp.zip)), and [`spatialUnit`](https://predictiveecology.github.io/spadesCBM/lexicon.html#ecozone-vs-spatial-unit)
 
-| Name          | Class      | Description | Source                                                                                                                                    |
-|------------|------------|-----------------------|--------------------------|
-| userGcM3      | Data table |  User provided growth curve data  | [Google Drive](https://docs.google.com/spreadsheets/d/1u7o2BzPZ2Bo7hNcC8nEctNpDmp7ce84m/edit?usp=sharing&ouid=108246386320559871010&rtpof=true&sd=true) |
-| userGcSPU | Data table | Table of growth curves and spatial unit combinations for each cohort | CBM_dataPrep |
-| userGcMeta | Data table |  Species and growth curve IDs | [Google Drive](https://docs.google.com/spreadsheets/d/1LYnShgd0Q7idNNKX9hHYju4kMDwMSkW5/)   |
-| table3       | Data table | Boudewyn table used in volume-to-biomass translations | [National Forest Inventory](https://nfi.nfis.org/resources/biomass_models/appendix2_table3.csv)        |
-| table4       | Data table | Boudewyn table used in volume-to-biomass translations | [National Forest Inventory](https://nfi.nfis.org/resources/biomass_models/appendix2_table4.csv)        |
-| table5       | Data table | Boudewyn table used in volume-to-biomass translations | [National Forest Inventory](https://nfi.nfis.org/resources/biomass_models/appendix2_table5.csv)        |
-| table6       | Data table | Boudewyn table used in volume-to-biomass translations | [National Forest Inventory](https://nfi.nfis.org/resources/biomass_models/appendix2_table6.csv)        |
-| table7       | Data table | Boudewyn table used in volume-to-biomass translations | [National Forest Inventory](https://nfi.nfis.org/resources/biomass_models/appendix2_table7.csv)        |
-| cbmAdmin      | Data table | Provides ecozone and spatial unit information for provincial boundaries | CBM_defaults  |
+```{r inputs, echo = FALSE, eval = TRUE, message = FALSE, warning = FALSE}
+df_inputs <- SpaDES.core::moduleInputs(moduleName, "..")
+data.table::as.data.table(df_inputs)[, .(
+  Name        = objectName,
+  Class       = sapply(strsplit(objectClass, "\\|"), knitr::combine_words, and = " or "),
+  Description = desc,
+  Source      = sapply(sourceURL, function(x) ifelse(is.na(x), x, "link"))
+)] |>
+  knitr::kable(caption = "List of module input objects and their description.") |>
+  kableExtra::column_spec(4, link = df_inputs$sourceURL) |>
+  kableExtra::kable_styling(latex_options = "scale_down", full_width = TRUE)
+```
+
+### Parameters
+
+```{r params, echo = FALSE, eval = TRUE, message = FALSE, warning = FALSE}
+df_params <- SpaDES.core::moduleParams(moduleName, "..")
+data.table::as.data.table(df_params)[, .(
+  Name        = paramName,
+  Class       = paramClass,
+  Default     = default,
+  Range       = mapply(function(min, max) paste(na.omit(c(min, max)), collapse = " - "), min, max),
+  Description = paramDesc
+)] |>
+  knitr::kable(caption = "List of module parameters and their description.") |>
+  kableExtra::kable_styling(latex_options = "scale_down", full_width = TRUE)
+```
 
 ## Module functioning
 
@@ -175,16 +199,20 @@ The module automatically plots both the direct translation (no smoothing `totMer
 
 ## Outputs
 
-| Name              | Class      | Description |
-|-------------------|------------|-------------|
-| cumPoolsClean     | Data table | Tonnes of carbon/ha both cumulative and increments, for each growth curve id, by age and ecozone |
-| growth_increments | Data table | growth increment matrix |
-| gcMetaMeta     | Data table | Growth curve metadata |
-| volCurves         | Plot |  Plots of all growth curves provided by the user |
+```{r outputs, echo = FALSE, eval = TRUE, message = FALSE, warning = FALSE}
+df_outputs <- SpaDES.core::moduleOutputs(moduleName, "..")
+data.table::as.data.table(df_outputs)[, .(
+  Name        = objectName,
+  Class       = sapply(strsplit(objectClass, "\\|"), knitr::combine_words, and = " or "),
+  Description = desc
+)] |>
+  knitr::kable(caption = "List of module output objects and their description.") |>
+  kableExtra::kable_styling(latex_options = "scale_down", full_width = TRUE)
+```
 
+## Links to other modules
 
-## Links to other modules  
 - [CBM_defaults](https://github.com/PredictiveEcology/CBM_defaults)
 - [CBM_dataPrep](https://github.com/PredictiveEcology/CBM_dataPrep)
-- [CBM_dataPrep_SK](https://github.com/PredictiveEcology/CBM_dataPrep_SK.git)
+- [CBM_dataPrep_SK](https://github.com/PredictiveEcology/CBM_dataPrep_SK)
 - [CBM_core](https://github.com/PredictiveEcology/CBM_core)

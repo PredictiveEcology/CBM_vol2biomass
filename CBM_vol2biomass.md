@@ -1,9 +1,7 @@
 ---
 title: "CBM_vol2biomass"
-author:
-  - Celine Boisvenue
-  - Camille Giuliano
-date: "March 27, 2025"
+subtitle: "v.1.0.0.9000"
+date: "Last updated: 2026-12-02"
 output:
   html_document:
     keep_md: yes
@@ -16,8 +14,14 @@ editor_options:
 # CBM_vol2biomass
 
 :::{.rmdimportant}
-This documentation is work in progress. Potential discrepancies and omissions may exist for the time being. If you find any, please contact us [here]("https://github.com/PredictiveEcology/CBM_vol2biomass/issues").
+This documentation is a work in progress. Potential discrepancies and omissions may exist for the time being. If you find any, please contact us [here](https://github.com/PredictiveEcology/CBM_vol2biomass/issues).
 :::
+
+### Authors
+
+- Céline Boisvenue <celine.boisvenue@nrcan-rncan.gc.ca> [aut, cre]
+- Camille Giuliano <camsgiu@gmail.com> [ctb]
+- Susan Murray <murray.e.susan@gmail.com> [ctb]
 
 ## Overview
 
@@ -39,17 +43,184 @@ The module uses the subset of @boudewyn2007 empirical models that calculate  vol
 The pieces of information needed to apply the @boudewyn2007 conversion models are growth curves, the leading species for that growth curve, and where on the landscape (which pixel) each growth curve applies to. The user provides the stand-level $m^3/ha$ via `userGCM3`. In this module, `gcMeta` links the growth curve to the leading species,
 and the objects `userGcSPU` provides location information. The table below lists the inputs to this module. Inputs `table3` through `table7` are the @boudewyn2007 parameters which are hosted on the National Forest Information System website. We provide the `cbmAdmin` object to help user with the equivalence between provincial and territorial boudaries, Canadian ecozones (as defined in the shapefile use in our model [here](http://sis.agr.gc.ca/cansis/nsdb/ecostrat/zone/ecozone_shp.zip)), and [`spatialUnit`](https://predictiveecology.github.io/spadesCBM/lexicon.html#ecozone-vs-spatial-unit)
 
-| Name          | Class      | Description | Source                                                                                                                                    |
-|------------|------------|-----------------------|--------------------------|
-| userGcM3      | Data table |  User provided growth curve data  | [Google Drive](https://docs.google.com/spreadsheets/d/1u7o2BzPZ2Bo7hNcC8nEctNpDmp7ce84m/edit?usp=sharing&ouid=108246386320559871010&rtpof=true&sd=true) |
-| userGcSPU | Data table | Table of growth curves and spatial unit combinations for each cohort | CBM_dataPrep |
-| userGcMeta | Data table |  Species and growth curve IDs | [Google Drive](https://docs.google.com/spreadsheets/d/1LYnShgd0Q7idNNKX9hHYju4kMDwMSkW5/)   |
-| table3       | Data table | Boudewyn table used in volume-to-biomass translations | [National Forest Inventory](https://nfi.nfis.org/resources/biomass_models/appendix2_table3.csv)        |
-| table4       | Data table | Boudewyn table used in volume-to-biomass translations | [National Forest Inventory](https://nfi.nfis.org/resources/biomass_models/appendix2_table4.csv)        |
-| table5       | Data table | Boudewyn table used in volume-to-biomass translations | [National Forest Inventory](https://nfi.nfis.org/resources/biomass_models/appendix2_table5.csv)        |
-| table6       | Data table | Boudewyn table used in volume-to-biomass translations | [National Forest Inventory](https://nfi.nfis.org/resources/biomass_models/appendix2_table6.csv)        |
-| table7       | Data table | Boudewyn table used in volume-to-biomass translations | [National Forest Inventory](https://nfi.nfis.org/resources/biomass_models/appendix2_table7.csv)        |
-| cbmAdmin      | Data table | Provides ecozone and spatial unit information for provincial boundaries | CBM_defaults  |
+<table class="table" style="color: black; margin-left: auto; margin-right: auto;">
+<caption>List of module input objects and their description.</caption>
+ <thead>
+  <tr>
+   <th style="text-align:left;"> Name </th>
+   <th style="text-align:left;"> Class </th>
+   <th style="text-align:left;"> Description </th>
+   <th style="text-align:left;"> Source </th>
+  </tr>
+ </thead>
+<tbody>
+  <tr>
+   <td style="text-align:left;"> userGcLocations </td>
+   <td style="text-align:left;"> data.frame </td>
+   <td style="text-align:left;"> Growth curve locations with columns 'admin_abbrev', 'eco_id', and one or more columns in 'userGcMeta' </td>
+   <td style="text-align:left;">
+<a href="NA">  </a>
+</td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> userGcMeta </td>
+   <td style="text-align:left;"> data.frame </td>
+   <td style="text-align:left;"> Growth curve metadata table with key 'curveID' and other curve identifiers </td>
+   <td style="text-align:left;">
+<a href="NA">  </a>
+</td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> userGcM3 </td>
+   <td style="text-align:left;"> data.frame </td>
+   <td style="text-align:left;"> Growth curve volume table with columns 'curveID', 'Age', and 'MerchVolume' </td>
+   <td style="text-align:left;">
+<a href="NA">  </a>
+</td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> cbmAdmin </td>
+   <td style="text-align:left;"> data.frame </td>
+   <td style="text-align:left;"> Provides equivalent between provincial boundaries, CBM-id for provincial boundaries and CBM-spatial unit ids </td>
+   <td style="text-align:left;">
+<a href="https://drive.google.com/file/d/1xdQt9JB5KRIw72uaN5m3iOk8e34t9dyz"> link </a>
+</td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> cbmAdminURL </td>
+   <td style="text-align:left;"> character </td>
+   <td style="text-align:left;"> URL for cbmAdmin </td>
+   <td style="text-align:left;">
+<a href="NA">  </a>
+</td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> table3 </td>
+   <td style="text-align:left;"> data.frame </td>
+   <td style="text-align:left;"> Stem wood biomass model parameters for merchantable-sized trees from Boudewyn et al 2007 </td>
+   <td style="text-align:left;">
+<a href="https://nfi.nfis.org/resources/biomass_models/appendix2_table3.csv"> link </a>
+</td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> table3URL </td>
+   <td style="text-align:left;"> character </td>
+   <td style="text-align:left;"> URL for table 3 </td>
+   <td style="text-align:left;">
+<a href="NA">  </a>
+</td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> table4 </td>
+   <td style="text-align:left;"> data.frame </td>
+   <td style="text-align:left;"> Stem wood biomass model parameters for nonmerchantable-sized trees from Boudewyn et al 2007 </td>
+   <td style="text-align:left;">
+<a href="https://nfi.nfis.org/resources/biomass_models/appendix2_table4.csv"> link </a>
+</td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> table4URL </td>
+   <td style="text-align:left;"> character </td>
+   <td style="text-align:left;"> URL for table 4 </td>
+   <td style="text-align:left;">
+<a href="NA">  </a>
+</td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> table5 </td>
+   <td style="text-align:left;"> data.frame </td>
+   <td style="text-align:left;"> Stem wood biomass model parameters for sapling-sized trees from Boudewyn et al. 2007. </td>
+   <td style="text-align:left;">
+<a href="https://nfi.nfis.org/resources/biomass_models/appendix2_table5.csv"> link </a>
+</td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> table5URL </td>
+   <td style="text-align:left;"> character </td>
+   <td style="text-align:left;"> URL for table 5 </td>
+   <td style="text-align:left;">
+<a href="NA">  </a>
+</td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> table6 </td>
+   <td style="text-align:left;"> data.frame </td>
+   <td style="text-align:left;"> Proportion model parameters from Boudewyn et al. 2007 </td>
+   <td style="text-align:left;">
+<a href="https://nfi.nfis.org/resources/biomass_models/appendix2_table6.csv"> link </a>
+</td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> table6URL </td>
+   <td style="text-align:left;"> character </td>
+   <td style="text-align:left;"> URL for table 6 </td>
+   <td style="text-align:left;">
+<a href="NA">  </a>
+</td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> table7 </td>
+   <td style="text-align:left;"> data.frame </td>
+   <td style="text-align:left;"> Caps on proportion models from Boudewyn et al. 2007. </td>
+   <td style="text-align:left;">
+<a href="https://nfi.nfis.org/resources/biomass_models/appendix2_table7.csv"> link </a>
+</td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> table7URL </td>
+   <td style="text-align:left;"> character </td>
+   <td style="text-align:left;"> URL for table 7 </td>
+   <td style="text-align:left;">
+<a href="NA">  </a>
+</td>
+  </tr>
+</tbody>
+</table>
+
+### Parameters
+
+<table class="table" style="color: black; margin-left: auto; margin-right: auto;">
+<caption>List of module parameters and their description.</caption>
+ <thead>
+  <tr>
+   <th style="text-align:left;"> Name </th>
+   <th style="text-align:left;"> Class </th>
+   <th style="text-align:left;"> Default </th>
+   <th style="text-align:left;"> Range </th>
+   <th style="text-align:left;"> Description </th>
+  </tr>
+ </thead>
+<tbody>
+  <tr>
+   <td style="text-align:left;"> smooth </td>
+   <td style="text-align:left;"> logical </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:left;"> Smooth curves with the Chapman Richards equation </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> .plots </td>
+   <td style="text-align:left;"> character </td>
+   <td style="text-align:left;"> png </td>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:left;"> Used by the Plots function to set plot types </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> .plotPath </td>
+   <td style="text-align:left;"> character </td>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:left;"> Path to directory for output figures </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> .useCache </td>
+   <td style="text-align:left;"> logical </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:left;"> Cache module events </td>
+  </tr>
+</tbody>
+</table>
 
 ## Module functioning
 
@@ -174,16 +345,37 @@ The module automatically plots both the direct translation (no smoothing `totMer
 
 ## Outputs
 
-| Name              | Class      | Description |
-|-------------------|------------|-------------|
-| cumPoolsClean     | Data table | Tonnes of carbon/ha both cumulative and increments, for each growth curve id, by age and ecozone |
-| growth_increments | Data table | growth increment matrix |
-| gcMetaMeta     | Data table | Growth curve metadata |
-| volCurves         | Plot |  Plots of all growth curves provided by the user |
+<table class="table" style="color: black; margin-left: auto; margin-right: auto;">
+<caption>List of module output objects and their description.</caption>
+ <thead>
+  <tr>
+   <th style="text-align:left;"> Name </th>
+   <th style="text-align:left;"> Class </th>
+   <th style="text-align:left;"> Description </th>
+  </tr>
+ </thead>
+<tbody>
+  <tr>
+   <td style="text-align:left;"> gcMeta </td>
+   <td style="text-align:left;"> data.table </td>
+   <td style="text-align:left;"> Growth curve metadata </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> gcIncrements </td>
+   <td style="text-align:left;"> data.table </td>
+   <td style="text-align:left;"> Growth curve carbon increments in MgC/ha/year </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> cPoolsClean </td>
+   <td style="text-align:left;"> data.table </td>
+   <td style="text-align:left;"> Tonnes of carbon/ha both cumulative and increments, for each growth curve id (in this data.table id and gcID are the same), by age and ecozone </td>
+  </tr>
+</tbody>
+</table>
 
+## Links to other modules
 
-## Links to other modules  
 - [CBM_defaults](https://github.com/PredictiveEcology/CBM_defaults)
 - [CBM_dataPrep](https://github.com/PredictiveEcology/CBM_dataPrep)
-- [CBM_dataPrep_SK](https://github.com/PredictiveEcology/CBM_dataPrep_SK.git)
+- [CBM_dataPrep_SK](https://github.com/PredictiveEcology/CBM_dataPrep_SK)
 - [CBM_core](https://github.com/PredictiveEcology/CBM_core)
