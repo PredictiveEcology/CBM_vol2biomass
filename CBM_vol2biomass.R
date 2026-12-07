@@ -8,8 +8,8 @@ defineModule(sim, list(
   keywords = "",
   authors = c(
     person("Céline",  "Boisvenue", email = "celine.boisvenue@nrcan-rncan.gc.ca", role = c("aut", "cre")),
-    person("Camille", "Giuliano",  email = "camsgiu@gmail.com",                  role = c("ctb")),
-    person("Susan",   "Murray",    email = "murray.e.susan@gmail.com",           role = c("ctb"))
+    person("Camille", "Giuliano",  email = "camsgiu@gmail.com",                  role = c("aut")),
+    person("Susan",   "Murray",    email = "murray.e.susan@gmail.com",           role = c("aut"))
   ),
   childModules = character(0),
   version = list(CBM_vol2biomass = "1.0.0.9000"),
