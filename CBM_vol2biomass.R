@@ -399,7 +399,7 @@ Vol2Biomass <- function(sim){
 .inputObjects <- function(sim) {
 
   # Set output plot path
-  if (is.na(P(sim)$.plotPath)) P(sim)$.plotPath <- file.path(outputPath(sim), "CBM_vol2biomass_figures")
+  if (is.na(P(sim)$.plotPath)) P(sim)$.plotPath <- file.path(outputPath(sim), "figures", "CBM_vol2biomass")
 
   # cbmAdmin: this is needed to match species and parameters. Boudewyn et al 2007
   # abbreviation and cbm spatial units and ecoBoudnary id is provided with the
