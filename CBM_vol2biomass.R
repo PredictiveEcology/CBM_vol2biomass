@@ -27,7 +27,8 @@ defineModule(sim, list(
     defineParameter("smooth",    "logical", TRUE, NA, NA, "Smooth curves with the Chapman Richards equation"),
     defineParameter(".plots",    "character", "png", NA, NA, "Used by the Plots function to set plot types"),
     defineParameter(".plotPath", "character", NA, NA, NA, "Path to directory for output figures"),
-    defineParameter(".useCache", "logical", TRUE, NA, NA, "Cache module events")
+    defineParameter(".useCache", "logical", TRUE, NA, NA, "Cache module events"),
+    defineParameter(".studyAreaExpectsBuffer", "numeric", 0, 0, NA, "Study area buffer distance required to prevent edge effects")
   ),
   inputObjects = bindrows(
     expectsInput(
